@@ -1,0 +1,17 @@
+# inspired by https://github.com/symfony/symfony/blob/8.2/.editorconfig but generally good practices
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = LF
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.md]
+max_line_length = 80
+
+[*.{yml,yaml}]
+indent_size = 2

@@ -1,0 +1,9 @@
+.git/
+.idea/
+vendor/
+docker/php.Dockerfile
+.dockerignore
+.editorconfig
+.gitignore
+DECISIONS.md
+README.md

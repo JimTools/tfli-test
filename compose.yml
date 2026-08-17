@@ -1,0 +1,14 @@
+---
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php.Dockerfile
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - "80:80"
+    environment:
+      APP_MODE: "dev"
+    volumes:
+      - '.:/var/www/html'

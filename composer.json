@@ -1,0 +1,29 @@
+{
+    "name": "jimtools/tfli-test",
+    "description": "Technical Test For TFLI",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "James Read",
+            "email": "james.read.18@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4":{
+            "App\\": "app/"
+        },
+        "files": ["app/helpers.php"]
+    },
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.2 || ^8.3 || ^8.4 || ^8.5"
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2"
+        }
+    }
+}
