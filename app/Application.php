@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Actions\ActionInterface;
+use App\Actions\GetShortUrlAction;
 use App\Actions\ShortenAction;
 use App\Repositories\LinkRepository;
 use PDO;
@@ -18,16 +19,19 @@ class Application
 
     private function getRoute(string $method, string $uri): string|ActionInterface|null
     {
+        $repository = LinkRepository::instance($this->db);
+
         if ($method === 'GET') {
-            return match ($uri) {
-                '/' => 'Hello World!',
+            return match (true) {
+                $uri === '/' => 'Hello World!',
+                preg_match('#^/(.*)#', $uri) !== false => new GetShortUrlAction($repository),
                 default => null,
             };
         }
 
         if ($method === 'POST') {
             return match ($uri) {
-                '/create' => new ShortenAction(new LinkRepository($this->db)),
+                '/create' => new ShortenAction($repository),
                 default => null,
             };
         }
