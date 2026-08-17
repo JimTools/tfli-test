@@ -7,6 +7,7 @@ use App\Handlers\ShutdownHandler;
 
 require __DIR__ . '/../vendor/autoload.php';
 
+define('APP_ROOT', dirname(__DIR__));
 register_shutdown_function(new ShutdownHandler());
 date_default_timezone_set('UTC');
 

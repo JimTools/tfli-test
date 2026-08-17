@@ -4,6 +4,7 @@ namespace App;
 
 use App\Actions\ActionInterface;
 use App\Actions\GetShortUrlAction;
+use App\Actions\HomeAction;
 use App\Actions\ShortenAction;
 use App\Repositories\LinkRepository;
 use PDO;
@@ -17,16 +18,23 @@ class Application
     {
     }
 
-    private function getRoute(string $method, string $uri): string|ActionInterface|null
+    private function getRoute(string $method, string $uri): ActionInterface|null
     {
         $repository = LinkRepository::instance($this->db);
 
         if ($method === 'GET') {
             return match (true) {
-                $uri === '/' => 'Hello World!',
+                $uri === '/' => new HomeAction(),
                 preg_match('#^/(.*)#', $uri) !== false => new GetShortUrlAction($repository),
                 default => null,
             };
+        }
+
+        if($method === 'OPTIONS') {
+            dd('stopped');
+            header('Access-Control-Allow-Origin: *');
+            header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+            exit;
         }
 
         if ($method === 'POST') {
@@ -57,14 +65,10 @@ class Application
         // @todo check Accept as well.
         if($method === 'POST') {
             $data = json_decode(file_get_contents('php://input'), true);
+
         }
 
-        if ($route instanceof ActionInterface) {
-            $route->handler($data);
-            exit;
-        }
-
-        echo $route;
+        $route->handler($data);
         exit;
     }
 }

@@ -33,7 +33,7 @@ class LinkRepository implements LinkRepositoryInterface
         $slug = $this->generateSlug($lastId);
 
         $url = $link->url;
-        $expiry = $link->expiry->getTimestamp();
+        $expiry = $link->expiry?->getTimestamp();
         $now = (new DateTimeImmutable())->getTimestamp();
 
         $stmt = $this->pdo->prepare('INSERT INTO links (url, slug, expires_at,  created_at) VALUES (:url, :slug, :expiry, :created)');
@@ -49,7 +49,7 @@ class LinkRepository implements LinkRepositoryInterface
 
     public function findValidUrlBySlug(string $slug): ?Link
     {
-        $stmt = $this->pdo->prepare("SELECT url, expires_at FROM links WHERE slug = :slug AND (expires_at IS NULL OR expires_at < datetime('now')) LIMIT 1");
+        $stmt = $this->pdo->prepare("SELECT url, expires_at FROM links WHERE slug = :slug AND (expires_at IS NULL OR datetime('now') < expires_at) LIMIT 1");
         $stmt->bindParam('slug', $slug);
         $stmt->execute();
 
@@ -62,7 +62,7 @@ class LinkRepository implements LinkRepositoryInterface
             null,
             $row['url'],
             $slug,
-            DateTimeImmutable::createFromFormat('U', (string) $row['expires_at'])
+            $row['expires_at']  !== null ?  DateTimeImmutable::createFromFormat('U', (string) $row['expires_at']) : null,
         );
     }
 

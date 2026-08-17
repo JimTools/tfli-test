@@ -31,14 +31,14 @@ class ShortenValidator extends Validator
                     return null;
                 }
 
-                $date = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $expires);
+                $date = DateTimeImmutable::createFromFormat(DateTimeImmutable::ATOM, $expires);
                 if ($date === false) {
-                    return new Invalid('expires_at', $expires, 'Invalid expiry date.');
+                    return new Invalid('expires', $expires, 'Invalid expiry date.');
                 }
 
                 $now = new DateTimeImmutable();
                 if($date < $now) {
-                    return new Invalid('expires_at', $expires, 'expiry cannot be in the past.');
+                    return new Invalid('expires', $expires, 'expiry cannot be in the past.');
                 }
 
             }

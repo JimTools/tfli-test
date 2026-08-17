@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>URL Shortener</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        html {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-variation-settings: "wdth" 100;
+        }
+
+        body {
+            height: 100vh;
+            background-image: linear-gradient(to bottom right, #F4511E, #8f1ff7);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="p-6 max-w-lg mx-auto bg-white rounded-xl shadow-lg flex flex-col">
+    <form id="form" action="/create" method="POST" novalidate>
+        <div class="mb-4">
+            <label>
+                URL <sup class="text-red-600">*</sup>:
+                <input id="url"
+                       type="url"
+                       name="url"
+                       placeholder="https://example.com"
+                       required
+                       class="block w-full rounded-md border-0 py-2.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" />
+            </label>
+            <span class="mt-2 hidden text-sm text-red-500 peer-[&:not(:placeholder-shown):not(:focus):invalid]:block">...</span>
+        </div>
+
+        <div class="mb-4">
+            <label>
+                Expires:
+                <input id="expires" type="datetime-local"
+                       name="expires"
+                       class="block w-full rounded-md border-0 py-2.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                       min="2026-07-17T22:00"
+                />
+                <span class="mt-2 hidden text-sm text-red-500 peer-[&:not(:placeholder-shown):not(:focus):invalid]:block">...</span>
+            </label>
+        </div>
+        <button type="submit"
+                class="mb-4 w-full bg-indigo-500 text-white py-2 px-4 rounded-md hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            Shorten
+        </button>
+    </form>
+    <div id="success" class="hidden p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50" role="alert">
+        <i class="fa-solid fa-circle-info"></i>
+    </div>
+    <div id="result" class="hidden"></div>
+</div>
+<script>
+    let form = document.querySelector('#form');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const alert = document.querySelector('#success');
+
+        alert.classList.add('hidden');
+        let expires = form.querySelector('input#expires').value;
+        if (expires) {
+            expires = new Date(expires).toISOString().substring(0, 19) + '+00:00'; // ATOM time not Zulu time...
+        }
+
+        let result = document.querySelector('#result');
+
+        fetch("/create", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "Accept": "application/json"},
+            body: JSON.stringify({
+                url: form.querySelector('input#url').value,
+                expires: expires ? expires: null,
+            })
+        })
+            .then(async function (res) {
+                if(!res.ok) {
+                    throw new Error(JSON.stringify(await res.json()));
+                }
+
+                return res.json()
+            })
+            .then(function (res) {
+                console.log(res);
+                alert.classList.remove('hidden');
+                alert.innerHTML = `Your link is: <strong>${res.link}</strong>`
+                form.reset()
+            })
+            .catch(function (err) {
+                result.classList.remove('hidden');
+                result.innerHTML = err;
+                console.error(err);
+            });
+    });
+
+</script>
+</body>
+</html>
