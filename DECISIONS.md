@@ -34,12 +34,16 @@ by [Symfony](https://github.com/symfony/symfony/blob/8.2/.editorconfig)
 Will use docker for portability of code, so other developer/assesors don't have
 to install correct versions of php or dependencies to get this to work on their
 machine. Using the `php:8.2-apache` image while I prefer nginx and php-fpm for
-performance this base image is simpler and less time  consuming to setup.
-
+performance this base image is simpler and less time consuming to setup.
 
 ## Base64 ID's
 
-Using YouTube as insperation I'm going to be encloding the slug as  of the
+Using YouTube as insperation I'm going to be encloding the slug as of the
 shorten link as `ID + 4 random bytes` base64 encoded, this will make the
 reulting slug short and unqiue enough to hopefully never colide. like like if I
 used crc32.
+
+## UTC Time
+
+UTC will be the time the systems users, frontend will need to convert the time
+into UTC from local time. i.e. BST to UTC.

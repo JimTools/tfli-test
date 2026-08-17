@@ -1,0 +1,39 @@
+### Invalid URL and expriy
+POST http://localhost/create
+Content-Type: application/json
+Accept: application/json
+
+{
+    "url": "invalid",
+    "expires": "invalid"
+}
+
+### Invalid expriy
+POST http://localhost/create
+Content-Type: application/json
+Accept: application/json
+
+{
+    "url": "https://google.com",
+    "expires": "invalid"
+}
+
+### Expriy is in the past
+POST http://localhost/create
+Content-Type: application/json
+Accept: application/json
+
+{
+    "url": "https://google.com",
+    "expires": "2026-01-01 00:00:00"
+}
+
+### Good!
+POST http://localhost/create
+Content-Type: application/json
+Accept: application/json
+
+{
+    "url": "https://google.com",
+    "expires": "2026-12-25 12:12:12"
+}
