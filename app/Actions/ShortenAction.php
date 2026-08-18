@@ -29,7 +29,7 @@ class ShortenAction implements ActionInterface
         header('Content-Type: application/json');
         echo json_encode([
             'message' => 'Here is you link',
-            'link' => sprintf('%s://%s/%s', $_SERVER['REQUEST_SCHEME'], $_SERVER['HTTP_HOST'] , $slug),
+            'link' => sprintf('%s://%s/%s', $_SERVER['REQUEST_SCHEME'] ?? 'http', $_SERVER['HTTP_HOST'] , $slug),
         ]);
     }
 }
